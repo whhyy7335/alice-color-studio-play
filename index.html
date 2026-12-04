@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="rose">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>白艾莉 · Alice × 洛小山 — RGB / HEX 色彩工作台</title>
+  <meta name="description" content="参考 RapidTables RGB 颜色代码表打造的功能完善 HEX / RGB 颜色查看与转换工作台，融入白艾莉 · Alice 与洛小山的品牌色体系与插画取色体验。" />
+  <link rel="icon" type="image/webp" href="assets/alice-logo.webp" />
+  <link rel="preconnect" href="https://fonts.loli.net" />
+  <link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
+  <link href="https://fonts.loli.net/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部粘性导航栏 -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a href="#top" class="brand-lockup" aria-label="返回顶部">
+        <span class="brand-logo-safe">
+          <img src="assets/alice-logo.webp" alt="白艾莉官方头像标志" width="32" height="32" />
+        </span>
+        <span class="brand-texts">
+          <span class="brand-title">白艾莉 · Alice</span>
+          <span class="brand-sub-row">
+            <span class="fox-pill">
+              <img src="assets/luoxiaoshan-avatar.webp" alt="洛小山" width="16" height="16" />
+              <span>× 洛小山</span>
+            </span>
+            <span class="brand-tag">RGB / HEX 色彩工作台</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#color-picker">选择器</a>
+        <a href="#alice-palette">角色色板与取色</a>
+        <a href="#color-chart">代码表</a>
+        <a href="#harmonies">配色方案</a>
+        <a href="#color-table">CSS 颜色表</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="theme-switcher" role="group" aria-label="切换页面主题色系">
+          <button type="button" class="theme-pill is-active" data-theme-btn="rose" title="暮色玫瑰（官网品牌温情风）">
+            <span class="dot" style="background:#C25566"></span><span>暮色玫瑰</span>
+          </button>
+          <button type="button" class="theme-pill" data-theme-btn="sage" title="鼠尾草绿（艾莉日常水彩风）">
+            <span class="dot" style="background:#4F684E"></span><span>鼠尾草绿</span>
+          </button>
+          <button type="button" class="theme-pill" data-theme-btn="fox" title="暖狐琥珀（洛小山活力暖调）">
+            <span class="dot" style="background:#FB6F26"></span><span>暖狐琥珀</span>
+          </button>
+        </div>
+
+        <button type="button" class="drawer-toggle-btn" id="openDrawerBtn" aria-label="打开我的色卡盒">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <span>色卡盒</span>
+          <span class="badge-count" id="savedCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-main">
+    <!-- 轻量首屏横幅 -->
+    <section class="hero-section">
+      <div class="container hero-card">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span>HEX / RGB COLOR STUDIO</span>
+            <span class="fictional-tag">非官方二创工具</span>
+          </div>
+          <h1>白艾莉与洛小山的<br />RGB / HEX 色彩工作台</h1>
+          <p class="hero-desc">
+            参照 RapidTables RGB 色彩工具的完整功能打造，并在奶油暖白纸底上融入白艾莉 · Alice 的官方水彩品牌色体系、洛小山小狐狸配色与插画实时取色工作台。
+          </p>
+        </div>
+
+        <div class="hero-vignette">
+          <div class="vignette-frame">
+            <img src="assets/alice-painter.webp" alt="白艾莉在画室作画" class="vignette-main-img" />
+            <div class="vignette-fox-badge">
+              <img src="assets/luoxiaoshan-avatar.webp" alt="洛小山小狐狸头像" />
+              <div>
+                <strong>洛小山</strong>
+                <span>#FB6F26 暖橙搭档</span>
+              </div>
+            </div>
+            <div class="vignette-live-pill" id="heroLivePill">
+              <span class="dot" id="heroLiveDot" style="background:#C25566"></span>
+              <span id="heroLiveHex">#C25566</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 交互式 RGB / HEX 颜色选择器与伴侣洞察 -->
+    <section class="studio-section" id="color-picker">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">Interactive Color Picker</p>
+          <h2 class="section-title">交互式 RGB / HEX 颜色选择器</h2>
+          <p class="section-sub">拖动明度/饱和度画板、色相与透明度滑条，或直接输入十六进制、RGB、HSV、HSL 数值，右侧实时检测 WCAG 无障碍对比度。</p>
+        </div>
+
+        <div class="picker-layout">
+          <!-- 左侧主选择器卡片 -->
+          <div class="card picker-card">
+            <div class="picker-canvases">
+              <div class="sv-wrap" id="svWrap">
+                <canvas id="svCanvas" width="360" height="240" aria-label="饱和度与明度选择画板"></canvas>
+                <div class="sv-reticle" id="svReticle"></div>
+              </div>
+              <div class="bar-col">
+                <div class="bar-wrap" id="hueWrap" title="拖动选择色相">
+                  <canvas id="hueCanvas" width="28" height="240" aria-label="色相条"></canvas>
+                  <div class="bar-thumb" id="hueThumb"></div>
+                </div>
+                <span class="bar-label">色相 H</span>
+              </div>
+              <div class="bar-col">
+                <div class="bar-wrap alpha-checker" id="alphaWrap" title="拖动调节透明度">
+                  <canvas id="alphaCanvas" width="28" height="240" aria-label="透明度条"></canvas>
+                  <div class="bar-thumb" id="alphaThumb"></div>
+                </div>
+                <span class="bar-label">透明 A</span>
+              </div>
+            </div>
+
+            <!-- 预览对比块 + 快捷工具 -->
+            <div class="preview-row">
+              <div class="swatch-compare">
+                <div class="live-swatch-box alpha-checker" id="liveSwatchBox">
+                  <div class="live-swatch-fill" id="liveSwatchFill">
+                    <span class="live-swatch-hex" id="liveSwatchLabel">#C25566</span>
+                  </div>
+                </div>
+                <button type="button" class="websafe-chip" id="websafeBtn" title="点击切换到最接近的 Web 安全色">
+                  <span class="websafe-dot" id="websafeDot"></span>
+                  <span class="websafe-meta">
+                    <small>最接近 Web 安全色</small>
+                    <strong id="websafeHex">#CC6666</strong>
+                  </span>
+                </button>
+              </div>
+
+              <div class="picker-actions">
+                <button type="button" class="btn-outline" id="randomColorBtn">随机灵感</button>
+                <button type="button" class="btn-outline" id="invertColorBtn">反色</button>
+                <button type="button" class="btn-outline" id="screenEyedropperBtn" hidden>屏幕吸管</button>
+                <button type="button" class="btn-outline" id="saveSwatchBtn">收藏色卡</button>
+                <button type="button" class="btn-outline" id="copyShareLinkBtn">复制分享链接</button>
+              </div>
+            </div>
+
+            <!-- 双向数值与滑条 -->
+            <div class="inputs-panel">
+              <div class="hex-row">
+                <label for="hexInput" class="input-label">十六进制 HEX</label>
+                <div class="hex-field-group">
+                  <input type="text" id="hexInput" class="mono-input hex-input" value="#C25566" maxlength="9" spellcheck="false" />
+                  <button type="button" class="btn-mini" id="toggleCaseBtn" title="切换大小写">Aa</button>
+                  <button type="button" class="btn-mini" id="copyHexBtn">复制</button>
+                </div>
+              </div>
+
+              <div class="rgb-sliders">
+                <div class="slider-row">
+                  <label for="rNum" class="ch-label ch-r">红 R</label>
+                  <input type="range" id="rRange" min="0" max="255" value="194" class="color-slider slider-r" aria-label="红色分量 R" />
+                  <input type="number" id="rNum" min="0" max="255" value="194" class="mono-input num-input" aria-label="红色数值" />
+                </div>
+                <div class="slider-row">
+                  <label for="gNum" class="ch-label ch-g">绿 G</label>
+                  <input type="range" id="gRange" min="0" max="255" value="85" class="color-slider slider-g" aria-label="绿色分量 G" />
+                  <input type="number" id="gNum" min="0" max="255" value="85" class="mono-input num-input" aria-label="绿色数值" />
+                </div>
+                <div class="slider-row">
+                  <label for="bNum" class="ch-label ch-b">蓝 B</label>
+                  <input type="range" id="bRange" min="0" max="255" value="102" class="color-slider slider-b" aria-label="蓝色分量 B" />
+                  <input type="number" id="bNum" min="0" max="255" value="102" class="mono-input num-input" aria-label="蓝色数值" />
+                </div>
+                <div class="slider-row">
+                  <label for="aNum" class="ch-label ch-a">透明 A%</label>
+                  <input type="range" id="aRange" min="0" max="100" value="100" class="color-slider slider-a" aria-label="透明度百分比" />
+                  <input type="number" id="aNum" min="0" max="100" value="100" class="mono-input num-input" aria-label="透明度数值" />
+                </div>
+              </div>
+
+              <!-- 色彩空间切换选项卡 (HSV / HSL / CMYK & 24位) -->
+              <div class="model-tabs-wrap">
+                <div class="model-tabs" role="tablist">
+                  <button type="button" class="tab-btn is-active" data-model-tab="hsl">HSL</button>
+                  <button type="button" class="tab-btn" data-model-tab="hsv">HSV / HSB</button>
+                  <button type="button" class="tab-btn" data-model-tab="cmyk">CMYK &amp; 24位</button>
+                </div>
+
+                <div class="model-panel" id="modelPanel-hsl">
+                  <div class="triple-inputs">
+                    <div class="mini-field">
+                      <label for="hslH">色相 H (°)</label>
+                      <input type="number" id="hslH" min="0" max="360" class="mono-input" />
+                    </div>
+                    <div class="mini-field">
+                      <label for="hslS">饱和度 S (%)</label>
+                      <input type="number" id="hslS" min="0" max="100" class="mono-input" />
+                    </div>
+                    <div class="mini-field">
+                      <label for="hslL">亮度 L (%)</label>
+                      <input type="number" id="hslL" min="0" max="100" class="mono-input" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="model-panel" id="modelPanel-hsv" hidden>
+                  <div class="triple-inputs">
+                    <div class="mini-field">
+                      <label for="hsvH">色相 H (°)</label>
+                      <input type="number" id="hsvH" min="0" max="360" class="mono-input" />
+                    </div>
+                    <div class="mini-field">
+                      <label for="hsvS">饱和度 S (%)</label>
+                      <input type="number" id="hsvS" min="0" max="100" class="mono-input" />
+                    </div>
+                    <div class="mini-field">
+                      <label for="hsvV">明度 V (%)</label>
+                      <input type="number" id="hsvV" min="0" max="100" class="mono-input" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="model-panel" id="modelPanel-cmyk" hidden>
+                  <div class="cmyk-grid">
+                    <div class="cmyk-stat"><span>C 青</span><strong id="cmykC">0%</strong></div>
+                    <div class="cmyk-stat"><span>M 品红</span><strong id="cmykM">56%</strong></div>
+                    <div class="cmyk-stat"><span>Y 黄</span><strong id="cmykY">47%</strong></div>
+                    <div class="cmyk-stat"><span>K 黑</span><strong id="cmykK">24%</strong></div>
+                    <div class="cmyk-stat wide"><span>24 位十进制整数</span><strong id="int24Readout">12735846</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 一键复制格式区 -->
+            <div class="copy-chips-section">
+              <div class="sub-bar-head">
+                <span>一键复制常用代码格式</span>
+              </div>
+              <div class="copy-chips-grid" id="copyChipsGrid"></div>
+            </div>
+
+            <!-- 最近查看历史 -->
+            <div class="history-section">
+              <div class="sub-bar-head">
+                <span>最近查看历史</span>
+                <button type="button" class="text-link-btn" id="clearHistoryBtn">清空记录</button>
+              </div>
+              <div class="history-strip" id="historyStrip"></div>
+            </div>
+          </div>
+
+          <!-- 右侧：WCAG 检测仪 -->
+          <div class="companion-column">
+            <!-- WCAG 2.1 无障碍对比度检测仪 -->
+            <div class="card wcag-card">
+              <div class="card-head">
+                <h3>WCAG 2.1 无障碍对比度仪</h3>
+                <div class="mini-toggle" role="group" aria-label="对比度检测角色切换">
+                  <button type="button" class="mini-tab is-active" data-wcag-mode="fg">作文字色</button>
+                  <button type="button" class="mini-tab" data-wcag-mode="bg">作底色</button>
+                </div>
+              </div>
+
+              <div class="wcag-rows" id="wcagRows"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 白艾莉 & 洛小山专属色板与官方插画取色工作台 -->
+    <section class="studio-section" id="alice-palette">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">Alice &amp; Luoxiaoshan Palettes</p>
+          <h2 class="section-title">白艾莉 &amp; 洛小山专属色板与插画取色</h2>
+          <p class="section-sub">点击任意官方色卡即可直接载入上方选择器并复制 HEX，或在官方水彩插画上移动放大镜直接吸取像素颜色。</p>
+        </div>
+
+        <div class="char-tabs" role="tablist">
+          <button type="button" class="char-tab is-active" data-char-tab="alice">白艾莉 · Alice 品牌色体系（12+8 色）</button>
+          <button type="button" class="char-tab" data-char-tab="luoxiaoshan">洛小山 · 暖狐吉祥物专属色板</button>
+          <button type="button" class="char-tab" data-char-tab="eyedropper">官方插画实时吸管取色器</button>
+        </div>
+
+        <!-- Tab 1: 白艾莉 -->
+        <div class="char-panel" id="charPanel-alice">
+          <div class="alice-overview-strip">
+            <div class="alice-id-card">
+              <div class="alice-id-avatar">
+                <img src="assets/alice-logo.webp" alt="白艾莉水彩头像" />
+              </div>
+              <div class="alice-id-info">
+                <h3>白艾莉 · Alice <span>（Alice Bai · ISFJ · 26 岁）</span></h3>
+                <p>上海徐汇衡复风貌区 · 清透日式水彩风，画面 60% 以上保持奶油暖白纸底。</p>
+                <div class="anchor-pills">
+                  <span>纯黑自然微卷长发</span>
+                  <span>淡金色细发带</span>
+                  <span>星星吊坠项链</span>
+                  <span>双耳干净无耳饰</span>
+                  <span>平底乐福鞋</span>
+                </div>
+              </div>
+            </div>
+            <div class="ratio-card">
+              <div class="ratio-title">官方推荐用色比例（60 / 20 / 10 / 5 / 5）</div>
+              <div class="ratio-bar" role="img" aria-label="60% 奶油白纸底，20% 选定主色，10% 卡其边框，5% 淡金细节，5% 深棕文字">
+                <div style="width:60%;background:#FAFAF7" title="60% 奶油白纸底 #FAFAF7"></div>
+                <div style="width:20%;background:linear-gradient(90deg,#E4586D 0%,#E4586D 35%,#A8B598 35%,#A8B598 70%,#B0794F 70%,#B0794F 85%,#4A7FA5 85%,#4A7FA5 100%)" title="20% 选定主强调色"></div>
+                <div style="width:10%;background:#C9B896" title="10% 卡其过渡 #C9B896"></div>
+                <div style="width:5%;background:#C9A96E" title="5% 淡金首饰 #C9A96E"></div>
+                <div style="width:5%;background:#5C4632" title="5% 深棕重心 #5C4632"></div>
+              </div>
+              <p class="ratio-caption">60% 奶油白纸底 · 20% 单组主色 · 10% 卡其过渡 · 5% 淡金细节 · 5% 深棕暖黑文字</p>
+            </div>
+          </div>
+
+          <div class="alice-palette-grid" id="aliceBrandGrid"></div>
+
+          <div class="supporting-row-wrap">
+            <h4>辅助过渡与底色令牌（点击载入选择器）</h4>
+            <div class="supporting-row" id="aliceSupportingRow"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: 洛小山 -->
+        <div class="char-panel" id="charPanel-luoxiaoshan" hidden>
+          <div class="fox-showcase-grid">
+            <div class="card fox-bio-card">
+              <div class="fox-art-pair">
+                <div class="fox-art-box">
+                  <img src="assets/luoxiaoshan-fullbody.webp" alt="洛小山全身设定" />
+                  <span>全身设定 · 扁平可爱贴纸风</span>
+                </div>
+                <div class="fox-art-box">
+                  <img src="assets/alice-luoxiaoshan-together.webp" alt="白艾莉与洛小山同框" />
+                  <span>白艾莉与洛小山 · 暖调水彩同框</span>
+                </div>
+              </div>
+              <ul class="fox-traits">
+                <li><b>形态毛色：</b>橙色小狐狸，拥有白色吻部、胸前毛与蓬松尾尖</li>
+                <li><b>标志穿搭：</b>芥末黄针织连帽毛衣、棕黄条纹围巾、深蓝长裤、棕色短靴</li>
+                <li><b>面部特征：</b>大圆头、大而有光泽的深棕色圆眼、脸颊腮红</li>
+                <li><b>画风规范：</b>扁平可爱吉祥物（非拟人、非 3D 毛绒），同框时保持统一暖调</li>
+              </ul>
+            </div>
+            <div class="fox-swatches-grid" id="luoxiaoshanGrid"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: 官方插画实时吸管取色器 -->
+        <div class="char-panel" id="charPanel-eyedropper" hidden>
+          <div class="eyedropper-toolbar">
+            <div class="artwork-tabs" id="artworkTabs"></div>
+            <label class="btn-outline upload-art-btn">
+              <input type="file" id="uploadArtworkInput" accept="image/*" hidden />
+              <span>上传本地图片取色</span>
+            </label>
+          </div>
+
+          <div class="eyedropper-workspace">
+            <div class="eyedropper-stage" id="eyedropperStage">
+              <canvas id="eyedropperCanvas" aria-label="插画吸管取色画布"></canvas>
+              <div class="eyedropper-loupe" id="eyedropperLoupe" hidden>
+                <canvas id="loupeCanvas" width="110" height="110"></canvas>
+                <div class="loupe-crosshair"></div>
+                <div class="loupe-readout" id="loupeReadout">#C25566</div>
+              </div>
+            </div>
+            <p class="eyedropper-hint">提示：仅在本机浏览器 Canvas 中解析像素，不上传图片。移动鼠标预览放大镜细节，点击任意像素立即载入颜色选择器。</p>
+
+            <div class="extracted-panel">
+              <div class="extracted-head">
+                <div>
+                  <h4>当前画作自动提取主色调（Top 8）</h4>
+                  <p>按色块占比与色差分散度自动聚类提取，点击即可取用</p>
+                </div>
+                <button type="button" class="btn-outline" id="saveAllExtractedBtn">全部加入色卡盒</button>
+              </div>
+              <div class="extracted-swatches" id="extractedSwatches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RGB 颜色代码表 — 悬停速查矩阵 -->
+    <section class="studio-section" id="color-chart">
+      <div class="container">
+        <div class="section-head head-with-toggle">
+          <div>
+            <p class="section-eyebrow">RGB Color Codes Chart</p>
+            <h2 class="section-title">RGB 颜色代码表（悬停速查矩阵）</h2>
+            <p class="section-sub">复刻 RapidTables 经典的 9×13 彩色矩阵并新增 216 种 Web 安全色视图：鼠标悬停色块即刻显示十六进制与 RGB 数值，点击锁定颜色并复制。</p>
+          </div>
+          <div class="matrix-mode-tabs" role="group" aria-label="矩阵模式切换">
+            <button type="button" class="char-tab is-active" data-matrix-mode="classic">经典 117 色矩阵</button>
+            <button type="button" class="char-tab" data-matrix-mode="websafe">216 Web 安全色</button>
+          </div>
+        </div>
+
+        <div class="card matrix-card">
+          <div class="color-matrix-grid" id="colorMatrixGrid"></div>
+
+          <div class="matrix-readout-bar" aria-live="polite">
+            <div class="matrix-hover-swatch" id="matrixHoverSwatch" style="background:#C25566"></div>
+            <div class="matrix-readout-fields">
+              <div class="m-field"><span>十六进制 HEX</span><strong id="matrixHoverHex">#C25566</strong></div>
+              <div class="m-field"><span>红 R</span><strong id="matrixHoverR">194</strong></div>
+              <div class="m-field"><span>绿 G</span><strong id="matrixHoverG">85</strong></div>
+              <div class="m-field"><span>蓝 B</span><strong id="matrixHoverB">102</strong></div>
+              <div class="m-field wide"><span>HSL</span><strong id="matrixHoverHsl">hsl(351°, 47%, 55%)</strong></div>
+            </div>
+            <span class="matrix-tip">悬停色块实时读取 · 点击色块载入选择器并复制</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 智能配色方案与明度色阶 -->
+    <section class="studio-section" id="harmonies">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">Color Harmonies &amp; Watercolor Filter</p>
+          <h2 class="section-title">智能配色方案、明度色阶与艾莉水彩适配</h2>
+          <p class="section-sub">根据当前选中色彩自动推算色轮调和组合、11 阶明暗过渡，以及可与奶油暖白纸底融为一体的「白艾莉水彩滤镜」适配色。</p>
+        </div>
+
+        <div class="harmonies-grid" id="harmonyGroups"></div>
+
+        <div class="card scale-card">
+          <div class="card-head">
+            <h3>11 阶明度与暗度色阶（Tints &amp; Shades）</h3>
+            <div class="mini-toggle" role="group" aria-label="混合端点选择">
+              <button type="button" class="mini-tab is-active" data-scale-mode="cream">艾莉暖白 / 暖墨混合</button>
+              <button type="button" class="mini-tab" data-scale-mode="pure">纯白 / 纯黑混合</button>
+            </div>
+          </div>
+          <div class="tints-shades-row" id="tintsShadesRow"></div>
+        </div>
+
+        <div class="card watercolor-card" id="watercolorAdapter">
+          <div class="card-head">
+            <div>
+              <h3>「白艾莉水彩滤镜」一键适配</h3>
+              <p class="small-muted">把任意高饱和数字色转化为清透通透的低饱和水彩叠色，以及在暖白纸底上满足可读性的深色文字档。</p>
+            </div>
+          </div>
+          <div class="watercolor-grid" id="watercolorGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HTML / CSS 完整颜色对照表 -->
+    <section class="studio-section" id="color-table">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">HTML / CSS Color Reference Table</p>
+          <h2 class="section-title">RGB 颜色表：16 种基本颜色与标准 CSS 命名色</h2>
+          <p class="section-sub">覆盖 RapidTables 网页基本色与 140+ 标准 W3C CSS 命名颜色，支持中文名称、英文关键字、HEX 与 RGB 数值检索，点击整行即可载入查看。</p>
+        </div>
+
+        <div class="card table-card">
+          <h3 class="table-sub-title">基本颜色（16 种 HTML / CSS 基础色）</h3>
+          <div class="table-scroll">
+            <table class="color-table">
+              <thead>
+                <tr>
+                  <th>颜色预览</th>
+                  <th>中文名称</th>
+                  <th>HTML / CSS 名称</th>
+                  <th>十六进制 #RRGGBB</th>
+                  <th>十进制 (R, G, B)</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="basicColorsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card table-card" style="margin-top:24px;">
+          <div class="table-controls-bar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="cssSearchInput" placeholder="搜索颜色中文名、CSS 英文名、#HEX 或 RGB…" aria-label="搜索 CSS 命名颜色" />
+            </div>
+
+            <div class="category-filters" id="cssCategoryFilters" role="group" aria-label="按色系筛选">
+              <button type="button" class="filter-pill is-active" data-cat="all">全部</button>
+              <button type="button" class="filter-pill" data-cat="red-pink">红粉</button>
+              <button type="button" class="filter-pill" data-cat="orange-yellow">橙黄</button>
+              <button type="button" class="filter-pill" data-cat="green">绿色</button>
+              <button type="button" class="filter-pill" data-cat="cyan-blue">青蓝</button>
+              <button type="button" class="filter-pill" data-cat="purple">紫色</button>
+              <button type="button" class="filter-pill" data-cat="brown">棕褐</button>
+              <button type="button" class="filter-pill" data-cat="neutral">白灰黑</button>
+            </div>
+
+            <div class="sort-wrap">
+              <select id="cssSortSelect" aria-label="排序方式">
+                <option value="default">按色系默认</option>
+                <option value="hue">按色相顺序</option>
+                <option value="lightness">按明度降序</option>
+                <option value="name">按英文名 A–Z</option>
+              </select>
+              <span class="match-count" id="cssMatchCount">141 项</span>
+            </div>
+          </div>
+
+          <div class="table-scroll tall-scroll">
+            <table class="color-table">
+              <thead>
+                <tr>
+                  <th>颜色预览</th>
+                  <th>中文名称</th>
+                  <th>CSS 命名</th>
+                  <th>十六进制 #RRGGBB</th>
+                  <th>十进制 (R, G, B)</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="cssColorsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚与官方版权二创声明 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand-row">
+          <span class="brand-logo-safe sm">
+            <img src="assets/alice-logo.webp" alt="白艾莉" width="24" height="24" />
+          </span>
+          <strong>白艾莉 · Alice</strong>
+          <span class="footer-sep">×</span>
+          <span>洛小山 色彩工作台</span>
+        </div>
+        <p class="footer-attribution">白艾莉 / 洛小山为米羊科技（上海）有限公司的角色形象，本作品为非官方二创。</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://alice.fans/fanart/" target="_blank" rel="noopener noreferrer">Alice 官方二创素材库</a>
+        <a href="https://github.com/miyang-ai/alice_fanart" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+        <a href="https://www.rapidtables.org/zh-CN/web/color/RGB_Color.html" target="_blank" rel="noopener noreferrer">RapidTables 参考原页</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 侧滑抽屉：我的色卡盒 -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="swatch-drawer" id="swatchDrawer" role="dialog" aria-modal="true" aria-label="我的色卡盒" hidden>
+    <div class="drawer-head">
+      <div>
+        <h3>我的色卡盒</h3>
+        <p>本地自动保存在浏览器中，可导出为 CSS / JSON 或精美 PNG 色卡图</p>
+      </div>
+      <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="关闭色卡盒">&times;</button>
+    </div>
+
+    <div class="drawer-quick-bar">
+      <span class="small-muted">已收藏色卡</span>
+      <button type="button" class="text-link-btn danger" id="clearSavedBtn">清空</button>
+    </div>
+
+    <div class="drawer-list" id="savedDrawerList"></div>
+
+    <div class="drawer-export-panel" id="drawerExportPanel" hidden>
+      <div class="export-code-head">
+        <span id="exportCodeTitle">导出代码</span>
+        <button type="button" class="btn-mini" id="copyExportCodeBtn">复制全部</button>
+      </div>
+      <pre id="exportCodePreview"></pre>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn-outline" id="exportCssBtn">导出 CSS 变量</button>
+      <button type="button" class="btn-outline" id="exportJsonBtn">导出 JSON</button>
+      <button type="button" class="btn-primary" id="exportPngBtn">生成 PNG 色卡图</button>
+    </div>
+  </aside>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="artworks-data.js"></script>
+  <script src="colors-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
