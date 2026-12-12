@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="rose">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>随机灵感工坊 — 白艾莉 · Alice × 洛小山色彩工作台</title>
+  <meta name="description" content="白艾莉 × 洛小山随机灵感工坊：支持默认自由、孟菲斯、马卡龙、洛可可、蒙德里安、莫兰迪、马蒂斯色系摇色，2–16 色数量调节与对比度、色温等统一实时调色。" />
+  <link rel="icon" type="image/webp" href="assets/alice-logo.webp" />
+  <link rel="preconnect" href="https://fonts.loli.net" />
+  <link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
+  <link href="https://fonts.loli.net/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="inspiration.css" />
+</head>
+<body class="inspiration-body">
+  <!-- 顶部粘性导航栏 -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-lockup js-page-link" aria-label="返回主工作台">
+        <span class="brand-logo-safe">
+          <img src="assets/alice-logo.webp" alt="白艾莉官方头像标志" width="32" height="32" />
+        </span>
+        <span class="brand-texts">
+          <span class="brand-title">白艾莉 · Alice</span>
+          <span class="brand-sub-row">
+            <span class="fox-pill">
+              <img src="assets/luoxiaoshan-avatar.webp" alt="洛小山" width="16" height="16" />
+              <span>× 洛小山</span>
+            </span>
+            <span class="brand-tag">随机灵感工坊</span>
+          </span>
+        </span>
+      </a>
+
+      <div class="nav-controls">
+        <a href="index.html" class="btn-outline nav-back-btn js-page-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>返回主工作台</span>
+        </a>
+
+        <div class="theme-switcher" role="group" aria-label="切换页面主题色系">
+          <button type="button" class="theme-pill is-active" data-theme-btn="rose" title="暮色玫瑰">
+            <span class="dot" style="background:#C25566"></span><span>暮色玫瑰</span>
+          </button>
+          <button type="button" class="theme-pill" data-theme-btn="sage" title="鼠尾草绿">
+            <span class="dot" style="background:#4F684E"></span><span>鼠尾草绿</span>
+          </button>
+          <button type="button" class="theme-pill" data-theme-btn="fox" title="暖狐琥珀">
+            <span class="dot" style="background:#FB6F26"></span><span>暖狐琥珀</span>
+          </button>
+        </div>
+
+        <button type="button" class="drawer-toggle-btn settings-nav-btn is-open" id="toggleSettingsBtn" aria-expanded="true" aria-controls="settingsPanel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+          <span>设置与调色</span>
+          <span class="active-adjust-dot" id="activeAdjustDot" hidden title="当前已应用画面调色"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="inspiration-main">
+    <div class="container">
+      <!-- 顶部操控条 -->
+      <section class="studio-toolbar card" aria-label="色板生成控制栏">
+        <div class="toolbar-info">
+          <div class="toolbar-eyebrow-row">
+            <span class="section-eyebrow">Random Inspiration Studio</span>
+            <span class="style-badge" id="activeStyleBadge">默认自由</span>
+            <span class="count-badge" id="activeCountBadge">6 色</span>
+          </div>
+          <h1 class="toolbar-title" id="activeStyleTitle">全色域随机灵感</h1>
+          <p class="toolbar-desc" id="activeStyleDesc">不限定特定流派，在全色域内均衡生成富有层次的随机配色组合。</p>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn-outline" id="saveAllToBoxBtn" title="将当前生成的全部颜色存入主工作台色卡盒">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            <span>全部收藏</span>
+          </button>
+
+          <button type="button" class="btn-primary reroll-btn" id="rerollBtn">
+            <svg class="dice-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="2"/>
+              <circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/>
+              <circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/>
+              <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
+              <circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/>
+              <circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/>
+            </svg>
+            <span>随机摇色</span>
+            <kbd class="kbd-hint">Space</kbd>
+          </button>
+        </div>
+      </section>
+
+      <!-- 主工作区：左侧实时色卡舞台 + 右侧无遮挡设置面板 -->
+      <div class="studio-workspace" id="studioWorkspace">
+        <section class="palette-stage-wrap" aria-label="生成色卡展示区">
+          <div class="palette-stage" id="paletteStage"></div>
+
+          <div class="stage-footnote">
+            <span>提示：点击任意色卡底部的 <strong>HEX</strong> 或 <strong>RGB</strong> 即可复制数值；按空格键 <kbd>Space</kbd> 可快速重新摇色，锁定的色卡将保留原色并同步响应调色。</span>
+          </div>
+        </section>
+
+        <aside class="settings-panel card" id="settingsPanel" aria-label="色系与统一调色设置">
+          <div class="settings-head">
+            <div>
+              <h2>工坊设置</h2>
+              <p>实时调色无遮挡，左侧色卡同步响应</p>
+            </div>
+            <button type="button" class="panel-close-mobile" id="closeSettingsMobileBtn" aria-label="收起设置面板">&times;</button>
+          </div>
+
+          <!-- 1. 色系选择 -->
+          <div class="setting-block">
+            <div class="setting-label-row">
+              <span class="setting-title">艺术色系风格</span>
+              <span class="setting-sub" id="styleCountHint">7 种色系</span>
+            </div>
+            <div class="style-grid" id="styleGrid" role="radiogroup" aria-label="选择色系风格"></div>
+          </div>
+
+          <!-- 2. 颜色个数 -->
+          <div class="setting-block">
+            <div class="setting-label-row">
+              <label for="colorCountRange" class="setting-title">颜色个数</label>
+              <div class="count-stepper">
+                <button type="button" class="step-btn" id="countDecBtn" aria-label="减少一个颜色">−</button>
+                <span class="count-readout" id="countReadout">6 色</span>
+                <button type="button" class="step-btn" id="countIncBtn" aria-label="增加一个颜色">+</button>
+              </div>
+            </div>
+            <input type="range" id="colorCountRange" min="2" max="16" value="6" class="studio-range" aria-label="调节颜色个数（2 到 16 色）" />
+            <div class="range-scale-labels">
+              <span>2 色</span>
+              <span>6 色</span>
+              <span>12 色</span>
+              <span>16 色</span>
+            </div>
+          </div>
+
+          <!-- 3. 统一图像调色 -->
+          <div class="setting-block">
+            <div class="setting-label-row">
+              <span class="setting-title">统一图像调色</span>
+              <div class="adjust-head-btns">
+                <button type="button" class="btn-mini" id="compareOriginalBtn" title="按住查看未调色前的原始色卡">按住对比</button>
+                <button type="button" class="btn-mini" id="resetAdjustBtn">重置</button>
+              </div>
+            </div>
+
+            <div class="adjust-sliders" id="adjustSliders">
+              <div class="adj-row">
+                <div class="adj-meta">
+                  <label for="adjContrast">对比度 Contrast</label>
+                  <output id="valContrast" class="adj-val">0</output>
+                </div>
+                <input type="range" id="adjContrast" data-adj="contrast" min="-100" max="100" value="0" class="studio-range adj-range" />
+              </div>
+
+              <div class="adj-row">
+                <div class="adj-meta">
+                  <label for="adjTemperature">色温 Temperature</label>
+                  <output id="valTemperature" class="adj-val">0</output>
+                </div>
+                <input type="range" id="adjTemperature" data-adj="temperature" min="-100" max="100" value="0" class="studio-range adj-range track-temp" />
+              </div>
+
+              <div class="adj-row">
+                <div class="adj-meta">
+                  <label for="adjTint">色调 Tint</label>
+                  <output id="valTint" class="adj-val">0</output>
+                </div>
+                <input type="range" id="adjTint" data-adj="tint" min="-100" max="100" value="0" class="studio-range adj-range track-tint" />
+              </div>
+
+              <div class="adj-row">
+                <div class="adj-meta">
+                  <label for="adjBrightness">亮度 Brightness</label>
+                  <output id="valBrightness" class="adj-val">0</output>
+                </div>
+                <input type="range" id="adjBrightness" data-adj="brightness" min="-100" max="100" value="0" class="studio-range adj-range track-bright" />
+              </div>
+
+              <div class="adj-row">
+                <div class="adj-meta">
+                  <label for="adjSaturation">饱和度 Saturation</label>
+                  <output id="valSaturation" class="adj-val">0</output>
+                </div>
+                <input type="range" id="adjSaturation" data-adj="saturation" min="-100" max="100" value="0" class="studio-range adj-range track-sat" />
+              </div>
+
+              <div class="adj-row">
+                <div class="adj-meta">
+                  <label for="adjHue">色相偏移 Hue</label>
+                  <output id="valHue" class="adj-val">0°</output>
+                </div>
+                <input type="range" id="adjHue" data-adj="hue" min="-180" max="180" value="0" class="studio-range adj-range track-hue" />
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand-row">
+          <span class="brand-logo-safe sm">
+            <img src="assets/alice-logo.webp" alt="白艾莉" width="24" height="24" />
+          </span>
+          <strong>白艾莉 · Alice</strong>
+          <span class="footer-sep">×</span>
+          <span>洛小山 色彩工作台</span>
+        </div>
+        <p class="footer-attribution">白艾莉 / 洛小山为米羊科技（上海）有限公司的角色形象，本作品为非官方二创。</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html" class="js-page-link">返回主工作台</a>
+        <a href="https://alice.fans/fanart/" target="_blank" rel="noopener noreferrer">Alice 官方二创素材库</a>
+        <a href="https://github.com/whhyy7335/alice-color-studio-play" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="inspiration.js"></script>
+</body>
+</html>

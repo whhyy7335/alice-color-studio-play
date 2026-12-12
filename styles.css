@@ -2629,3 +2629,20 @@ button, input, select { font-family: inherit; }
   .color-matrix-grid.is-websafe { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .bits-groups { grid-template-columns: 1fr; }
 }
+
+/* ── 页面切页过渡 ─────────────────────────────────────────── */
+body {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+body.is-page-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}

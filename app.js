@@ -1331,12 +1331,15 @@
 
     // Quick action buttons
     els.randomColorBtn.addEventListener("click", function () {
-      var currentRgb = getCurrentRgb();
-      var next = generateTrulyRandomRgb(currentRgb);
-      var hx = rgbToHex(next.r, next.g, next.b, state.uppercaseHex);
-      setFromRgb(next.r, next.g, next.b, 1);
-      pushHistory(hx.toUpperCase());
-      showToast("随机灵感：" + hx);
+      var reduceMotion = globalScope.matchMedia && globalScope.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) {
+        globalScope.location.href = "inspiration.html";
+        return;
+      }
+      document.body.classList.add("is-page-leaving");
+      setTimeout(function () {
+        globalScope.location.href = "inspiration.html";
+      }, 200);
     });
 
     els.invertColorBtn.addEventListener("click", function () {
@@ -1671,6 +1674,16 @@
       if (e.key === "Escape" && !els.swatchDrawer.hidden) {
         closeDrawer();
       }
+    });
+
+    globalScope.addEventListener("pageshow", function () {
+      document.body.classList.remove("is-page-leaving");
+      var savedTheme = safeGetStorage(STORAGE_KEYS.theme, "rose");
+      if (savedTheme === "rose" || savedTheme === "sage" || savedTheme === "fox") {
+        applyTheme(savedTheme);
+      }
+      state.savedSwatches = safeGetStorage(STORAGE_KEYS.saved, []);
+      renderSavedDrawer();
     });
   }
 
