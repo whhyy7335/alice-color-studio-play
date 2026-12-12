@@ -1,12 +1,6 @@
 # 白艾莉 · Alice × 洛小山 — RGB / HEX 色彩工作台
 
 
-
-![HTML5](https://img.shields.io/badge/HTML5-纯原生静态页面-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-三套主题切换-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-零依赖%20Vanilla%20JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Offline Ready](https://img.shields.io/badge/离线可用-支持%20file%3A%2F%2F%20直接打开-4F684E?style=flat-square)
-
 ---
 
 ## 核心功能
