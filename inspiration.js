@@ -590,12 +590,15 @@
 
   var persisted = safeGetStorage(STORAGE_KEYS.inspState, null);
 
+  var isCompactViewport = globalScope.innerWidth <= 960;
   var state = {
     theme: safeGetStorage(STORAGE_KEYS.theme, "rose"),
     styleId: (persisted && persisted.styleId) || "default",
     count: clamp((persisted && persisted.count) || 6, 2, 16),
     adjust: Object.assign({}, DEFAULT_ADJUST, (persisted && persisted.adjust) || {}),
-    settingsOpen: persisted && typeof persisted.settingsOpen === "boolean" ? persisted.settingsOpen : true,
+    settingsOpen: isCompactViewport
+      ? false
+      : (persisted && typeof persisted.settingsOpen === "boolean" ? persisted.settingsOpen : true),
     comparingOriginal: false,
     swatches: []
   };
@@ -606,6 +609,9 @@
   var els = {
     html: document.documentElement,
     body: document.body,
+    siteNav: document.getElementById("siteNav"),
+    toolbarStickyWrap: document.getElementById("toolbarStickyWrap"),
+    settingsBackdrop: document.getElementById("settingsBackdrop"),
     toast: document.getElementById("toast"),
 
     toggleSettingsBtn: document.getElementById("toggleSettingsBtn"),
@@ -752,6 +758,9 @@
     els.studioWorkspace.classList.toggle("is-settings-collapsed", !state.settingsOpen);
     els.toggleSettingsBtn.classList.toggle("is-open", state.settingsOpen);
     els.toggleSettingsBtn.setAttribute("aria-expanded", state.settingsOpen ? "true" : "false");
+    if (els.settingsBackdrop) {
+      els.settingsBackdrop.hidden = !(state.settingsOpen && globalScope.innerWidth <= 960);
+    }
   }
 
   function renderStyleGrid() {
@@ -1001,6 +1010,51 @@
       renderHeaderAndSettings();
       persistState();
     });
+
+    if (els.settingsBackdrop) {
+      els.settingsBackdrop.addEventListener("click", function () {
+        state.settingsOpen = false;
+        renderHeaderAndSettings();
+      });
+    }
+
+    // Keep sticky toolbar and sidebar aligned right below the nav bar
+    var syncNavMetrics = function () {
+      if (els.siteNav) {
+        els.html.style.setProperty("--nav-h", els.siteNav.offsetHeight + "px");
+      }
+      if (els.settingsBackdrop) {
+        els.settingsBackdrop.hidden = !(state.settingsOpen && globalScope.innerWidth <= 960);
+      }
+    };
+    syncNavMetrics();
+    globalScope.addEventListener("resize", syncNavMetrics);
+    if (globalScope.ResizeObserver && els.siteNav) {
+      new globalScope.ResizeObserver(syncNavMetrics).observe(els.siteNav);
+    }
+
+    // Smooth compact state when scrolling down, with hysteresis to prevent bounce
+    var toolbarStuck = false;
+    var scrollTicking = false;
+    var updateToolbarStuck = function () {
+      scrollTicking = false;
+      if (!els.toolbarStickyWrap) return;
+      var y = globalScope.scrollY || globalScope.pageYOffset || 0;
+      if (!toolbarStuck && y > 44) {
+        toolbarStuck = true;
+        els.toolbarStickyWrap.classList.add("is-stuck");
+      } else if (toolbarStuck && y < 10) {
+        toolbarStuck = false;
+        els.toolbarStickyWrap.classList.remove("is-stuck");
+      }
+    };
+    globalScope.addEventListener("scroll", function () {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        globalScope.requestAnimationFrame(updateToolbarStuck);
+      }
+    }, { passive: true });
+    updateToolbarStuck();
 
     // Reroll & Save All
     els.rerollBtn.addEventListener("click", rerollPalette);
