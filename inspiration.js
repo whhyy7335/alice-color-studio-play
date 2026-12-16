@@ -8,6 +8,8 @@
   };
 
   // Extensible registry of artistic color styles
+  // Each curated style separates core chromatic `anchors` from optional light `neutrals`
+  // so palettes stay true to their genre without flooding with near-white swatches.
   var INSPIRATION_STYLES = [
     {
       id: "default",
@@ -28,9 +30,13 @@
       anchors: [
         "#FF3F6C", "#FFE135", "#00C4B4", "#3B5BDB", "#FF7849",
         "#9B5DE5", "#00BBF9", "#F15BB5", "#2EC4B6", "#1C1D21",
-        "#FFF3B0", "#FF595E", "#8AC926", "#1982C4", "#6A4C93", "#F7F7F2"
+        "#FF595E", "#8AC926", "#1982C4", "#6A4C93"
       ],
-      jitter: { h: 12, s: 10, l: 8 }
+      neutrals: ["#F4EFE6", "#FCE694"],
+      neutralChance: 0.45,
+      jitter: { h: 12, s: 9, l: 7 },
+      sRange: [35, 98],
+      lRange: [14, 78]
     },
     {
       id: "macaron",
@@ -38,13 +44,17 @@
       en: "Macaron",
       title: "马卡龙柔甜粉彩",
       desc: "轻盈高明度的法式甜点色调：蜜桃粉、薄荷绿、香芋紫与柠檬奶霜。",
-      preview: ["#F9BEC7", "#B8E8D8", "#FCEAA6", "#C9C3EE", "#BDE0FE"],
+      preview: ["#F4A6B8", "#92DBC4", "#F7D774", "#B8AFE8", "#91CCFA"],
       anchors: [
-        "#F9BEC7", "#B8E8D8", "#FCEAA6", "#C9C3EE", "#BDE0FE",
-        "#FFD6BA", "#D8F3DC", "#FDE2E4", "#E2ECE9", "#CDDAFD",
-        "#FAD2E1", "#FFF1E6", "#E0BBE4", "#D0F4DE", "#A9DEF9", "#F6D6AD"
+        "#F4A6B8", "#92DBC4", "#F7D774", "#B8AFE8", "#91CCFA",
+        "#F8BA94", "#A8E0B4", "#F29CB8", "#8AD4D8", "#A8BEF5",
+        "#D6A6E0", "#F4C28E", "#C8DF8A", "#EC9FA0"
       ],
-      jitter: { h: 14, s: 12, l: 6 }
+      neutrals: ["#F6E3D5", "#EFE2E8"],
+      neutralChance: 0.4,
+      jitter: { h: 12, s: 10, l: 5 },
+      sRange: [38, 86],
+      lRange: [62, 81]
     },
     {
       id: "rococo",
@@ -52,13 +62,17 @@
       en: "Rococo",
       title: "洛可可古典宫廷柔彩",
       desc: "18 世纪法式沙龙氛围：粉蔷薇、香槟金、天青瓷蓝与象牙丝绸质感。",
-      preview: ["#E8B4BC", "#D8BA7C", "#A8C6D0", "#B4C3AE", "#F5ECE2"],
+      preview: ["#DF9FA9", "#D4B270", "#8FB5C2", "#9EB49A", "#EDE1D3"],
       anchors: [
-        "#E8B4BC", "#D8BA7C", "#A8C6D0", "#B4C3AE", "#F5ECE2",
-        "#D99FA9", "#C5A06B", "#8FAEB8", "#C8B8D0", "#EDE0D4",
-        "#E6CCB2", "#DDB892", "#B8C0B0", "#C9969D", "#9DB5BF", "#F2DFDB"
+        "#DF9FA9", "#D4B270", "#8FB5C2", "#9EB49A", "#C98C98",
+        "#BD945C", "#7A9EAA", "#B8A3C4", "#D4A882", "#C99E76",
+        "#8DA38E", "#B87D8A", "#84A2B2", "#C7AE98"
       ],
-      jitter: { h: 10, s: 10, l: 7 }
+      neutrals: ["#EDE1D3", "#E8D8D2"],
+      neutralChance: 0.5,
+      jitter: { h: 10, s: 9, l: 6 },
+      sRange: [22, 62],
+      lRange: [46, 79]
     },
     {
       id: "mondrian",
@@ -66,13 +80,18 @@
       en: "Mondrian",
       title: "蒙德里安几何三原色",
       desc: "新造型主义风格派构成：纯粹红、黄、蓝三原色搭配白、浅灰与黑线条。",
-      preview: ["#D92B2B", "#F2C629", "#1E4FA3", "#F7F6F2", "#1A1A1A"],
+      preview: ["#D92B2B", "#F2C629", "#1E4FA3", "#F2F0E8", "#1A1A1A"],
       anchors: [
-        "#D92B2B", "#F2C629", "#1E4FA3", "#F7F6F2", "#1A1A1A", "#E3E2DD",
-        "#C81E1E", "#E6B81A", "#163D82", "#FFFFFF", "#2E2E2E", "#D1CFC7",
-        "#E8453C", "#F6D44C", "#2A62BD", "#EAE8E1"
+        "#D92B2B", "#F2C629", "#1E4FA3", "#1A1A1A", "#C41E22",
+        "#E5B318", "#153C82", "#2E2E2E", "#E63E36", "#F5D042",
+        "#2B62BE", "#7C7D78"
       ],
-      jitter: { h: 4, s: 6, l: 5 }
+      neutrals: ["#F2F0E8", "#D5D3CA"],
+      neutralChance: 0.85,
+      jitter: { h: 4, s: 6, l: 5 },
+      sRange: [62, 96],
+      lRange: [10, 74],
+      deriveHueStep: 5
     },
     {
       id: "morandi",
@@ -80,13 +99,17 @@
       en: "Morandi",
       title: "莫兰迪静物高级灰调",
       desc: "克制舒缓的低饱和灰调色彩：雾霾蓝、灰豆绿、枯玫瑰与燕麦陶土。",
-      preview: ["#B7A6A0", "#95A49B", "#8F9EAD", "#C7B8A5", "#A68E86"],
+      preview: ["#B09B94", "#8EA096", "#8596A8", "#BEA993", "#9E837A"],
       anchors: [
-        "#B7A6A0", "#95A49B", "#8F9EAD", "#C7B8A5", "#A68E86",
-        "#B99E9A", "#8B9388", "#9D95A2", "#D4C9BC", "#7D8890",
-        "#AE9C8B", "#C2B9B0", "#8D7F76", "#A4B0A8", "#B3A8B5", "#CFC3B8"
+        "#B09B94", "#8EA096", "#8596A8", "#BEA993", "#9E837A",
+        "#B4928E", "#7E8A7D", "#958B9B", "#73818B", "#A48E7B",
+        "#86756C", "#96A59C", "#A89BAA", "#B7A79B"
       ],
-      jitter: { h: 12, s: 8, l: 7 }
+      neutrals: ["#D6CCC0", "#CDC4BA"],
+      neutralChance: 0.4,
+      jitter: { h: 12, s: 7, l: 6 },
+      sRange: [10, 32],
+      lRange: [38, 74]
     },
     {
       id: "matisse",
@@ -94,13 +117,17 @@
       en: "Matisse",
       title: "马蒂斯野兽派剪纸色",
       desc: "浓烈纯粹的装饰主义剪纸色块：群青、朱红、钴蓝、金黄与翠绿。",
-      preview: ["#1B499B", "#E03C31", "#F4B41A", "#1A8A5D", "#F4ECE1"],
+      preview: ["#1B499B", "#E03C31", "#F4B41A", "#1A8A5D", "#EFE3D0"],
       anchors: [
-        "#1B499B", "#E03C31", "#F4B41A", "#1A8A5D", "#F4ECE1",
-        "#2563C2", "#C9335E", "#F06429", "#107E7D", "#2E2759",
-        "#E89C25", "#439A48", "#D94B70", "#1E2D4F", "#F2DEC4", "#B8293D"
+        "#1B499B", "#E03C31", "#F4B41A", "#1A8A5D", "#2563C2",
+        "#C9335E", "#F06429", "#107E7D", "#2E2759", "#E89C25",
+        "#3F9644", "#D94B70", "#1E2D4F", "#B8293D"
       ],
-      jitter: { h: 10, s: 10, l: 7 }
+      neutrals: ["#EFE3D0", "#E7D3B5"],
+      neutralChance: 0.45,
+      jitter: { h: 10, s: 9, l: 6 },
+      sRange: [42, 95],
+      lRange: [18, 72]
     }
   ];
 
@@ -280,70 +307,179 @@
     return copy;
   }
 
-  function jitterHex(hex, jitter) {
-    var rgb = hexToRgb(hex);
+  function isNearWhite(rgb) {
     var hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
-    // Preserve near-neutral anchors (white/black/gray) without injecting unwanted saturation
-    if (hsl.s < 8) {
-      var dl = (Math.random() * 2 - 1) * (jitter.l * 0.65);
-      return hslToRgb(hsl.h, hsl.s, clamp(hsl.l + dl, 4, 98));
-    }
-    var dh = (Math.random() * 2 - 1) * jitter.h;
-    var ds = (Math.random() * 2 - 1) * jitter.s;
-    var dl2 = (Math.random() * 2 - 1) * jitter.l;
-    return hslToRgb(hsl.h + dh, clamp(hsl.s + ds, 6, 98), clamp(hsl.l + dl2, 8, 94));
+    var lum = relativeLuminance(rgb.r, rgb.g, rgb.b);
+    return hsl.l >= 84 || (hsl.s <= 18 && hsl.l >= 76) || (lum >= 0.80 && hsl.s < 60);
   }
 
-  function rollOneColorForStyle(style, existingRgbs) {
-    if (style.generator === "free") {
-      var best = null;
-      var bestMinDist = -1;
-      for (var t = 0; t < 18; t++) {
-        var h = Math.floor(Math.random() * 360);
-        var s = 26 + Math.floor(Math.random() * 70);
-        var l = 24 + Math.floor(Math.random() * 58);
-        var candidate = hslToRgb(h, s, l);
-        if (!existingRgbs.length) return candidate;
-        var minD = Infinity;
-        for (var k = 0; k < existingRgbs.length; k++) {
-          var d = redmeanDistance(candidate, existingRgbs[k]);
-          if (d < minD) minD = d;
-        }
-        if (minD > bestMinDist) {
-          bestMinDist = minD;
-          best = candidate;
-        }
-        if (minD >= 115) return candidate;
-      }
-      return best;
+  function getMaxLightCount(totalCount) {
+    if (totalCount <= 2) return 0;
+    if (totalCount <= 6) return 1;
+    return 2;
+  }
+
+  function countNearWhite(rgbList) {
+    var total = 0;
+    for (var i = 0; i < rgbList.length; i++) {
+      if (isNearWhite(rgbList[i])) total += 1;
+    }
+    return total;
+  }
+
+  function minDistanceToPool(rgb, pool) {
+    if (!pool.length) return Infinity;
+    var minD = Infinity;
+    for (var i = 0; i < pool.length; i++) {
+      var d = redmeanDistance(rgb, pool[i]);
+      if (d < minD) minD = d;
+    }
+    return minD;
+  }
+
+  function jitterAnchor(hex, style, isNeutralPool) {
+    var rgb = hexToRgb(hex);
+    var hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+    var jitter = style.jitter || { h: 10, s: 8, l: 6 };
+
+    // Neutral / light highlight accents stay soft and papery without blasting pure #FFFFFF
+    if (isNeutralPool) {
+      var dlN = (Math.random() * 2 - 1) * Math.min(4, jitter.l * 0.6);
+      var dhN = (Math.random() * 2 - 1) * 6;
+      return hslToRgb(hsl.h + dhN, clamp(hsl.s, 4, 28), clamp(hsl.l + dlN, 78, 92));
     }
 
-    var anchors = shuffleArray(style.anchors);
-    var fallback = jitterHex(anchors[0], style.jitter);
-    var bestStyled = fallback;
+    // Dark or mid-gray structural anchors (e.g. charcoal/black/slate) keep low saturation
+    if (hsl.s < 10) {
+      var dlGray = (Math.random() * 2 - 1) * (jitter.l * 0.6);
+      return hslToRgb(hsl.h, hsl.s, clamp(hsl.l + dlGray, 8, 66));
+    }
+
+    var sMin = style.sRange ? style.sRange[0] : 12;
+    var sMax = style.sRange ? style.sRange[1] : 96;
+    var lMin = style.lRange ? style.lRange[0] : 14;
+    var lMax = style.lRange ? style.lRange[1] : 80;
+
+    var dh = (Math.random() * 2 - 1) * jitter.h;
+    var ds = (Math.random() * 2 - 1) * jitter.s;
+    var dl = (Math.random() * 2 - 1) * jitter.l;
+    return hslToRgb(hsl.h + dh, clamp(hsl.s + ds, sMin, sMax), clamp(hsl.l + dl, lMin, lMax));
+  }
+
+  // Derive tasteful tonal/analogous variants from core anchors when filling 10..16 swatches
+  function deriveVariantForStyle(style, existingRgbs, allowLight) {
+    var anchors = style.anchors || [];
+    if (!anchors.length) return rollOneFreeColor(existingRgbs, allowLight);
+
+    var sMin = style.sRange ? style.sRange[0] : 14;
+    var sMax = style.sRange ? style.sRange[1] : 95;
+    var lMin = style.lRange ? style.lRange[0] : 16;
+    var lMax = style.lRange ? style.lRange[1] : 78;
+    var hueStep = style.deriveHueStep || 16;
+
+    var best = null;
     var bestDist = -1;
 
-    for (var i = 0; i < anchors.length; i++) {
-      var cand = jitterHex(anchors[i], style.jitter);
-      if (!existingRgbs.length) return cand;
-      var minDist = Infinity;
-      for (var j = 0; j < existingRgbs.length; j++) {
-        var dist = redmeanDistance(cand, existingRgbs[j]);
-        if (dist < minDist) minDist = dist;
+    for (var t = 0; t < 24; t++) {
+      var baseHex = anchors[Math.floor(Math.random() * anchors.length)];
+      var baseRgb = hexToRgb(baseHex);
+      var hsl = rgbToHsl(baseRgb.r, baseRgb.g, baseRgb.b);
+      var cand;
+
+      if (hsl.s < 10) {
+        var stepL = (Math.random() < 0.5 ? -1 : 1) * (10 + Math.random() * 14);
+        cand = hslToRgb(hsl.h, hsl.s, clamp(hsl.l + stepL, 8, 64));
+      } else {
+        var dh = (Math.random() < 0.5 ? -1 : 1) * (hueStep * 0.4 + Math.random() * hueStep);
+        var ds = (Math.random() * 2 - 1) * 14;
+        var dl = (Math.random() < 0.5 ? -1 : 1) * (8 + Math.random() * 10);
+        cand = hslToRgb(
+          hsl.h + dh,
+          clamp(hsl.s + ds, sMin, sMax),
+          clamp(hsl.l + dl, lMin, lMax)
+        );
       }
+
+      if (!allowLight && isNearWhite(cand)) continue;
+      var d = minDistanceToPool(cand, existingRgbs);
+      if (d > bestDist) {
+        bestDist = d;
+        best = cand;
+      }
+      if (d >= 56) return cand;
+    }
+
+    return best || jitterAnchor(anchors[0], style, false);
+  }
+
+  function rollOneFreeColor(existingRgbs, allowLight) {
+    var best = null;
+    var bestMinDist = -1;
+    var maxL = allowLight ? 78 : 72;
+
+    for (var t = 0; t < 20; t++) {
+      var h = Math.floor(Math.random() * 360);
+      var s = 34 + Math.floor(Math.random() * 60);
+      var l = 22 + Math.floor(Math.random() * (maxL - 22));
+      var candidate = hslToRgb(h, s, l);
+      if (!allowLight && isNearWhite(candidate)) continue;
+      if (!existingRgbs.length) return candidate;
+      var minD = minDistanceToPool(candidate, existingRgbs);
+      if (minD > bestMinDist) {
+        bestMinDist = minD;
+        best = candidate;
+      }
+      if (minD >= 115) return candidate;
+    }
+    return best || hslToRgb(Math.floor(Math.random() * 360), 62, 52);
+  }
+
+  function rollOneColorForStyle(style, existingRgbs, totalCount) {
+    var targetTotal = totalCount || (existingRgbs.length + 1);
+    var allowLight = countNearWhite(existingRgbs) < getMaxLightCount(targetTotal);
+
+    if (style.generator === "free") {
+      return rollOneFreeColor(existingRgbs, allowLight);
+    }
+
+    var candidates = shuffleArray(style.anchors).map(function (hx) {
+      return { hex: hx, neutral: false };
+    });
+    if (allowLight && style.neutrals && style.neutrals.length && Math.random() < (style.neutralChance || 0.45)) {
+      var pickNeutral = style.neutrals[Math.floor(Math.random() * style.neutrals.length)];
+      candidates.push({ hex: pickNeutral, neutral: true });
+      candidates = shuffleArray(candidates);
+    }
+
+    var bestStyled = null;
+    var bestDist = -1;
+
+    for (var i = 0; i < candidates.length; i++) {
+      var cand = jitterAnchor(candidates[i].hex, style, candidates[i].neutral);
+      if (!allowLight && isNearWhite(cand)) continue;
+      if (!existingRgbs.length) return cand;
+      var minDist = minDistanceToPool(cand, existingRgbs);
       if (minDist > bestDist) {
         bestDist = minDist;
         bestStyled = cand;
       }
-      if (minDist >= 62) return cand;
+      if (minDist >= 56) return cand;
     }
-    return bestStyled;
+
+    if (bestDist < 34) {
+      var derived = deriveVariantForStyle(style, existingRgbs, allowLight);
+      if (minDistanceToPool(derived, existingRgbs) > bestDist) {
+        return derived;
+      }
+    }
+    return bestStyled || deriveVariantForStyle(style, existingRgbs, allowLight);
   }
 
   function generateStyleSwatches(style, count, previousSwatches) {
     var prev = Array.isArray(previousSwatches) ? previousSwatches : [];
     var result = [];
     var usedRgbs = [];
+    var maxLight = getMaxLightCount(count);
 
     // Keep locked swatches in place
     for (var i = 0; i < count; i++) {
@@ -356,33 +492,79 @@
       }
     }
 
-    // For curated styles, pick from shuffled anchor pool first so 2..16 swatches show clean variety
-    var shuffledAnchors = style.anchors ? shuffleArray(style.anchors) : [];
-    var anchorCursor = 0;
+    var lightUsed = countNearWhite(usedRgbs);
+    var minGap = count <= 8 ? 40 : (count <= 12 ? 32 : 24);
+
+    // Build curated candidate pool: chromatic anchors + tightly budgeted neutral highlights
+    var pool = [];
+    if (style.generator !== "free") {
+      var chromas = shuffleArray(style.anchors || []).map(function (hx) {
+        return { hex: hx, neutral: false };
+      });
+      var neutralBudget = 0;
+      if (style.neutrals && style.neutrals.length && lightUsed < maxLight) {
+        var remainingLight = maxLight - lightUsed;
+        if (count >= 3 && count <= 6) {
+          neutralBudget = Math.random() < (style.neutralChance || 0.45) ? 1 : 0;
+        } else if (count >= 7) {
+          var wantTwo = count >= 11 && remainingLight >= 2 && Math.random() < 0.55;
+          neutralBudget = wantTwo ? 2 : (Math.random() < Math.min(0.9, (style.neutralChance || 0.45) + 0.2) ? 1 : 0);
+        }
+        neutralBudget = Math.min(neutralBudget, remainingLight, style.neutrals.length);
+      }
+      var pickedNeutrals = shuffleArray(style.neutrals || []).slice(0, neutralBudget).map(function (hx) {
+        return { hex: hx, neutral: true };
+      });
+      pool = shuffleArray(chromas.concat(pickedNeutrals));
+    }
+
+    var poolUsedFlags = new Array(pool.length);
 
     for (var idx = 0; idx < count; idx++) {
       if (result[idx]) continue;
 
+      var allowLight = lightUsed < maxLight;
       var picked = null;
-      if (style.generator !== "free" && anchorCursor < shuffledAnchors.length) {
-        for (var tries = 0; tries < shuffledAnchors.length; tries++) {
-          var candidateHex = shuffledAnchors[(anchorCursor + tries) % shuffledAnchors.length];
-          var candRgb = jitterHex(candidateHex, style.jitter);
-          var tooClose = usedRgbs.some(function (u) { return redmeanDistance(candRgb, u) < 38; });
-          if (!tooClose || tries === shuffledAnchors.length - 1) {
+
+      if (style.generator === "free") {
+        picked = rollOneFreeColor(usedRgbs, allowLight);
+      } else {
+        var bestCand = null;
+        var bestCandIdx = -1;
+        var bestCandDist = -1;
+
+        for (var p = 0; p < pool.length; p++) {
+          if (poolUsedFlags[p]) continue;
+          if (pool[p].neutral && !allowLight) continue;
+          var candRgb = jitterAnchor(pool[p].hex, style, pool[p].neutral);
+          if (!allowLight && isNearWhite(candRgb)) continue;
+          var dist = minDistanceToPool(candRgb, usedRgbs);
+          if (dist >= minGap) {
             picked = candRgb;
-            anchorCursor += tries + 1;
+            poolUsedFlags[p] = true;
             break;
+          }
+          if (dist > bestCandDist) {
+            bestCandDist = dist;
+            bestCand = candRgb;
+            bestCandIdx = p;
+          }
+        }
+
+        if (!picked) {
+          var derived = deriveVariantForStyle(style, usedRgbs, allowLight);
+          if (bestCand && bestCandDist >= minDistanceToPool(derived, usedRgbs) && bestCandDist >= 24) {
+            picked = bestCand;
+            if (bestCandIdx >= 0) poolUsedFlags[bestCandIdx] = true;
+          } else {
+            picked = derived;
           }
         }
       }
 
-      if (!picked) {
-        picked = rollOneColorForStyle(style, usedRgbs);
-      }
-
       result[idx] = { baseRgb: picked, locked: false };
       usedRgbs.push(picked);
+      if (isNearWhite(picked)) lightUsed += 1;
     }
 
     return result;
@@ -719,7 +901,7 @@
     if (target > state.swatches.length) {
       var usedRgbs = state.swatches.map(function (s) { return s.baseRgb; });
       while (state.swatches.length < target) {
-        var nextRgb = rollOneColorForStyle(style, usedRgbs);
+        var nextRgb = rollOneColorForStyle(style, usedRgbs, target);
         state.swatches.push({ baseRgb: nextRgb, locked: false });
         usedRgbs.push(nextRgb);
       }
